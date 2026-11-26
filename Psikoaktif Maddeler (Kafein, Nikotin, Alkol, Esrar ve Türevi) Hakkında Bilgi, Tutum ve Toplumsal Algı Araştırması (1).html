@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psikoaktif Maddeler (Kafein, Nikotin, Alkol, Esrar ve Türevi) Hakkında Bilgi, Tutum ve Toplumsal Algı Araştırması</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+          },
+          colors: {
+            notebook: '#FDF9F2',
+            paper: '#FFFFFF',
+            warmLine: '#EFE4D2',
+            pine: '#1F6F5C',
+            pineSoft: '#E6F3EE',
+            pineapple: '#F59E0B',
+            pineappleSoft: '#FEF3C7',
+            coral: '#E86A58',
+            ink: '#1E252B',
+            muted: '#5D6872'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Warm editorial notebook canvas with soft botanical & pineapple highlights */
+    body {
+      background-color: #FDF9F2;
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(245, 158, 11, 0.14) 0%, transparent 34%),
+        radial-gradient(circle at 92% 14%, rgba(31, 111, 92, 0.12) 0%, transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(232, 106, 88, 0.10) 0%, transparent 40%);
+      color: #1E252B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .serif-title {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* Subtle notebook left margin accent */
+    .notebook-sheet {
+      background: #FFFFFF;
+      border: 1px solid #EFE4D2;
+      box-shadow: 0 10px 30px -12px rgba(30, 37, 43, 0.08);
+    }
+
+    @keyframes bouncyJoy {
+      0%, 100% { transform: translateY(0px) rotate(-3deg) scale(1); }
+      45% { transform: translateY(-10px) rotate(3deg) scale(1.06); }
+      75% { transform: translateY(-4px) rotate(-1deg) scale(1.02); }
+    }
+
+    @keyframes softEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .joy-anim {
+      animation: bouncyJoy 2.2s ease-in-out infinite;
+    }
+
+    .enter-anim {
+      animation: softEnter 0.28s ease-out forwards;
+    }
+
+    .drop-active {
+      outline: 3px dashed #1F6F5C;
+      background-color: #E6F3EE !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-warmLine">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <button type="button" onclick="navigateTo('intro')" class="flex items-center gap-2.5 text-left group">
+        <!-- Cute Pineapple Emblem -->
+        <span class="w-10 h-10 rounded-2xl bg-pineappleSoft border border-pineapple/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+          <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none">
+            <path d="M18 3L14 10H22L18 3Z" fill="#1F6F5C"/>
+            <path d="M11 5L13 11L17 9L11 5Z" fill="#2D8A73"/>
+            <path d="M25 5L19 9L23 11L25 5Z" fill="#2D8A73"/>
+            <rect x="10" y="11" width="16" height="21" rx="8" fill="#FBBF24" stroke="#D97706" stroke-width="1.5"/>
+            <path d="M12 16L24 27M24 16L12 27M12 22L19 31M17 12L25 21" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+          </svg>
+        </span>
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-pine">Ada Karataş • Sosyoloji Araştırması</span>
+          <span class="block text-xs sm:text-sm font-extrabold text-ink">Bilgi, Tutum ve Toplumsal Algı</span>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button type="button" id="nav-intro" onclick="navigateTo('intro')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+          Anket
+        </button>
+        <button type="button" id="nav-ranking" onclick="navigateTo('ranking')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-600 text-white shadow-sm hover:opacity-95 transition">
+          🍍 Zarar Sıralaması
+        </button>
+        <button type="button" id="nav-qr" onclick="navigateTo('qr')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+          QR Kod
+        </button>
+        <button type="button" id="nav-responses" onclick="navigateTo('responses')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <span>Yanıtlar</span>
+          <span id="response-badge" class="px-2 py-0.5 rounded-full text-[11px] bg-ink text-white">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs"></div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-9">
+
+    <!-- ==================== INTRO & DEMOGRAPHICS SCREEN ==================== -->
+    <section id="view-intro" class="space-y-6 enter-anim">
+      <div class="notebook-sheet rounded-3xl p-6 sm:p-9 space-y-6 relative overflow-hidden">
+        <!-- Subtle top botanical/pineapple strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-warmLine">
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-pineSoft text-pine">
+            ⏱ Tahmini Süre: Yaklaşık 8 – 12 Dakika
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-pineappleSoft text-amber-900">
+            🍍 Soruları cevaplamak zorunlu değil • Eklemek istediklerinizi yazabilirsiniz
+          </span>
+        </div>
+
+        <h1 class="serif-title text-2xl sm:text-4xl font-bold text-ink leading-snug">
+          Psikoaktif Maddeler (Kafein, Nikotin, Alkol, Esrar ve Türevi) Hakkında Bilgi, Tutum ve Toplumsal Algı Araştırması
+        </h1>
+
+        <!-- Exact Intro Text from Ada Karataş -->
+        <div class="rounded-2xl p-5 sm:p-6 bg-notebook border border-warmLine text-ink/90 text-sm sm:text-[15px] leading-relaxed whitespace-pre-line">Merhaba,
+
+Ben Akdeniz Üniversitesi Sosyoloji Bölümü 1. Sınıf Öğrencisi Ada Karataş. Eğitim sosyolojisi tezimde verilerini kullanacağım bu anket, psikoaktif maddeler (nikotin, alkol, esrar ve türevi herhangi bir madde) hakkındaki bilgi ve tutumların nasıl oluştuğunu; aile, arkadaş çevresi, eğitim ve medyanın bu süreçte nasıl bir rol oynadığını anlamak amacıyla hazırlanmıştır. 
+
+Araştırma kapsamında bireylerin psikoaktif maddeler hakkındaki bilgi edinme kaynakları, bu kaynaklara duydukları güven, bilimsel bilgiye yaklaşımları ve toplumda dolaşan bilgi ve inanışlara yönelik değerlendirmeleri incelenmektedir.
+
+Anketin doğru veya yanlış cevapları bulunmamaktadır. Önemli olan, soruları kendi düşünceleriniz ve deneyimleriniz doğrultusunda yanıtlamanızdır. Yanıtlarınız gizli tutulacak, kimliğinizi belirleyici bilgiler talep edilmeyecek ve yalnızca akademik araştırma amacıyla değerlendirilecektir.
+
+Görüşleriniz konusunda ne kadar şeffaf ve detaylı olursanız bana o kadar yardımcı olacaksınız. Zaman ayırdığınız ve araştırmaya katkıda bulunduğunuz için teşekkür ederim.</div>
+
+        <!-- Direct Shortcut to Zarar Sıralaması Without Taking Survey -->
+        <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-50 via-orange-50 to-emerald-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Testlere Girmeden de Çözülebilir</div>
+            <p class="text-sm font-bold text-ink">
+              Ankete başlamadan doğrudan <strong>Zarar Sıralaması (1–11)</strong> bölümüne geçmek ister misin?
+            </p>
+          </div>
+          <button type="button" onclick="navigateTo('ranking')" class="shrink-0 px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow hover:opacity-95 transition">
+            🍍 Zarar Sıralamasına Git →
+          </button>
+        </div>
+
+        <!-- Demographics Form -->
+        <div class="space-y-5 pt-2 border-t border-warmLine">
+          <div>
+            <h2 class="serif-title text-xl sm:text-2xl font-bold text-ink">Başlamadan Önce Kısa Bilgiler</h2>
+            <p class="text-xs sm:text-sm text-muted mt-1">
+              <span class="text-coral font-extrabold">*</span> Yaş, Cinsiyet ve Eğitim Durumu zorunludur. Medeni hal ve dini görüş isteğe bağlıdır; mahlas hiç zorunlu değildir.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Yaş (Required) -->
+            <div class="p-4 rounded-2xl bg-notebook border border-warmLine">
+              <label for="demo-age" class="block text-sm font-bold text-ink mb-1.5">
+                Yaş <span class="text-coral">*</span>
+              </label>
+              <input type="number" id="demo-age" min="5" max="115" placeholder="Yaşınızı girin (örn: 22 veya 40)"
+                oninput="handleAgeChange()"
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-warmLine focus:border-pine focus:outline-none text-sm font-semibold" />
+              <p class="text-[11px] text-muted mt-1.5">
+                35 yaş ve üzeri otomatik <strong>Ebeveyn / Aile</strong>, 34 yaş ve altı <strong>Genç / Halk</strong> grubuna yönlendirilir.
+              </p>
+            </div>
+
+            <!-- Cinsiyet (Required) -->
+            <div class="p-4 rounded-2xl bg-notebook border border-warmLine">
+              <label class="block text-sm font-bold text-ink mb-2">
+                Cinsiyet <span class="text-coral">*</span>
+              </label>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="setGender('Kadın')" data-gender="Kadın" class="gender-opt px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmLine hover:border-pine transition">Kadın</button>
+                <button type="button" onclick="setGender('Erkek')" data-gender="Erkek" class="gender-opt px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmLine hover:border-pine transition">Erkek</button>
+                <button type="button" onclick="setGender('Diğer')" data-gender="Diğer" class="gender-opt px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmLine hover:border-pine transition">Diğer</button>
+              </div>
+            </div>
+
+            <!-- Eğitim Durumu (Required) -->
+            <div class="p-4 rounded-2xl bg-notebook border border-warmLine sm:col-span-2">
+              <label class="block text-sm font-bold text-ink mb-2">
+                Eğitim Durumu <span class="text-coral">*</span>
+              </label>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="setEducation('İlkokul')" data-edu="İlkokul" class="edu-opt px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmLine hover:border-pine transition">İlkokul</button>
+                <button type="button" onclick="setEducation('Ortaokul')" data-edu="Ortaokul" class="edu-opt px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmLine hover:border-pine transition">Ortaokul</button>
+                <button type="button" onclick="setEducation('Lise')" data-edu="Lise" class="edu-opt px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmLine hover:border-pine transition">Lise</button>
+                <button type="button" onclick="setEducation('Ön Lisans')" data-edu="Ön Lisans" class="edu-opt px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmLine hover:border-pine transition">Ön Lisans</button>
+                <button type="button" onclick="setEducation('Lisans')" data-edu="Lisans" class="edu-opt px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmLine hover:border-pine transition">Lisans</button>
+                <button type="button" onclick="setEducation('Lisansüstü')" data-edu="Lisansüstü" class="edu-opt px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmLine hover:border-pine transition">Lisansüstü</button>
+              </div>
+            </div>
+
+            <!-- Medeni Hal (Optional) -->
+            <div class="p-4 rounded-2xl bg-notebook border border-warmLine">
+              <label for="demo-marital" class="block text-sm font-bold text-ink mb-1.5">
+                Medeni Hal <span class="text-xs font-normal text-muted">(İsteğe bağlı)</span>
+              </label>
+              <input type="text" id="demo-marital" placeholder="Bekar, Evli vb. yazabilirsiniz..."
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-warmLine focus:border-pine focus:outline-none text-sm" />
+            </div>
+
+            <!-- Dini Görüş (Optional) -->
+            <div class="p-4 rounded-2xl bg-notebook border border-warmLine">
+              <label for="demo-religion" class="block text-sm font-bold text-ink mb-1.5">
+                Dini Görüş <span class="text-xs font-normal text-muted">(İsteğe bağlı)</span>
+              </label>
+              <input type="text" id="demo-religion" placeholder="İsteğe bağlı yazabilirsiniz..."
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-warmLine focus:border-pine focus:outline-none text-sm" />
+            </div>
+
+            <!-- Mahlas (Not required at all) -->
+            <div class="p-4 rounded-2xl bg-notebook border border-warmLine sm:col-span-2">
+              <label for="demo-nickname" class="block text-sm font-bold text-ink mb-1.5">
+                Mahlas <span class="text-xs font-bold text-pine">(Hiç zorunlu değil)</span>
+              </label>
+              <input type="text" id="demo-nickname" placeholder="İsterseniz bir rumuz/mahlas yazabilirsiniz..."
+                class="w-full px-4 py-2.5 rounded-xl bg-white border border-warmLine focus:border-pine focus:outline-none text-sm" />
+            </div>
+          </div>
+
+          <!-- Auto-Assigned Group Banner -->
+          <div id="auto-group-box" class="hidden p-4 rounded-2xl bg-pineSoft border border-pine/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-pine">Otomatik Atanan Grup</span>
+              <p id="auto-group-label" class="text-sm font-bold text-ink mt-0.5"></p>
+            </div>
+            <button type="button" onclick="toggleManualGroup()" class="px-3.5 py-2 rounded-xl bg-white border border-warmLine text-xs font-bold text-ink hover:bg-notebook transition">
+              Grubu Değiştir
+            </button>
+          </div>
+
+          <div id="intro-validation-msg" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-semibold"></div>
+
+          <button type="button" onclick="beginSurvey()" class="w-full py-4 px-6 rounded-2xl bg-pine hover:bg-emerald-800 text-white font-extrabold text-base shadow-sm transition">
+            Ankete Başla →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SURVEY QUESTIONS SCREEN ==================== -->
+    <section id="view-survey" class="hidden space-y-6 enter-anim">
+      <div class="notebook-sheet rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="active-group-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-pineappleSoft text-amber-900"></span>
+          <span class="text-xs text-muted">Soruları cevaplamak zorunlu değildir; her soruda ekleme kutusu bulunur.</span>
+        </div>
+        <button type="button" onclick="navigateTo('intro')" class="px-3.5 py-1.5 rounded-xl bg-notebook border border-warmLine text-xs font-bold hover:bg-amber-50 transition">
+          ← Giriş Bilgileri
+        </button>
+      </div>
+
+      <div id="survey-sections-container" class="space-y-6"></div>
+
+      <div class="notebook-sheet rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="font-extrabold text-ink text-base">Anket sorularını tamamladınız</h3>
+          <p class="text-xs sm:text-sm text-muted">Yanıtlarınızı kaydedip tebrik ekranına ve Zarar Sıralaması bölümüne geçebilirsiniz.</p>
+        </div>
+        <button type="button" onclick="submitSurvey()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-pine hover:bg-emerald-800 text-white font-extrabold text-sm sm:text-base shadow transition">
+          Anketi Tamamla ✓
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== CONGRATULATIONS SCREEN ==================== -->
+    <section id="view-congrats" class="hidden enter-anim">
+      <div class="notebook-sheet rounded-3xl border-2 border-amber-200 p-7 sm:p-11 text-center space-y-6">
+        <!-- Cute Animated Pineapple & Friends Illustration -->
+        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-tr from-pineappleSoft via-amber-50 to-pineSoft border-4 border-amber-300 flex items-center justify-center joy-anim shadow-sm">
+          <svg viewBox="0 0 120 120" class="w-24 h-24" fill="none">
+            <!-- Leaves -->
+            <path d="M60 12L50 32H70L60 12Z" fill="#1F6F5C"/>
+            <path d="M42 18L48 35L57 29L42 18Z" fill="#2D8A73"/>
+            <path d="M78 18L63 29L72 35L78 18Z" fill="#2D8A73"/>
+            <!-- Pineapple Body -->
+            <rect x="34" y="34" width="52" height="72" rx="26" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+            <!-- Cute Eyes & Smile -->
+            <circle cx="48" cy="64" r="4.5" fill="#1E252B"/>
+            <circle cx="72" cy="64" r="4.5" fill="#1E252B"/>
+            <circle cx="49.5" cy="62.5" r="1.5" fill="#FFFFFF"/>
+            <circle cx="73.5" cy="62.5" r="1.5" fill="#FFFFFF"/>
+            <circle cx="42" cy="72" r="4.5" fill="#FB7185" opacity="0.5"/>
+            <circle cx="78" cy="72" r="4.5" fill="#FB7185" opacity="0.5"/>
+            <path d="M51 74C55 81 65 81 69 74" stroke="#1E252B" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="space-y-2.5 max-w-xl mx-auto">
+          <span class="inline-block px-4 py-1 rounded-full text-xs font-extrabold bg-pineSoft text-pine">
+            🎉 TEBRİKLER! KATKIN İÇİN ÇOK TEŞEKKÜRLER!
+          </span>
+          <h2 class="serif-title text-2xl sm:text-4xl font-bold text-ink">
+            Anketi harika tamamladın!
+          </h2>
+          <p class="text-sm sm:text-base text-muted">
+            Şimdi <strong>Zarar Sıralaması</strong> bölümüne gitmek ister misin?
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button type="button" onclick="navigateTo('ranking')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-600 text-white font-extrabold text-sm sm:text-base shadow hover:opacity-95 transition">
+            🍍 Evet, Zarar Sıralamasına Git →
+          </button>
+          <button type="button" onclick="navigateTo('intro')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-notebook border border-warmLine text-ink font-bold text-sm hover:bg-amber-50 transition">
+            Ana Sayfaya Dön
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SIMPLIFIED ZARAR SIRALAMASI (1 TO 11) ==================== -->
+    <section id="view-ranking" class="hidden space-y-6 enter-anim">
+      <div class="notebook-sheet rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-pineappleSoft text-amber-900">
+            🍍 Eşleştirme &amp; Sıralama Etkinliği
+          </span>
+          <button type="button" onclick="clearRankingBoard()" class="px-3.5 py-1.5 rounded-xl bg-notebook border border-warmLine text-xs font-bold hover:bg-amber-50 transition">
+            Tahtayı Temizle
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="serif-title text-2xl sm:text-3xl font-bold text-ink">
+            Zarar Sıralaması
+          </h2>
+          <p class="text-sm sm:text-base font-extrabold text-pine">
+            1 en zararlı olacak, 11 en az zararlı olacak şekilde sıralayın.
+          </p>
+          <p class="text-xs sm:text-sm text-muted">
+            Aşağıdaki renkli madde kartlarını sürükleyip yanındaki kutucuğa bırakabilir veya önce bir maddeye dokunup ardından istediğin sıradaki kutucuğa tıklayabilirsin.
+          </p>
+        </div>
+
+        <!-- Two-Column Clean Matching Layout: 1-11 Slots on Left/Top, 11 Illustrated Substance Cards on Right/Bottom -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- 1 to 11 Ranking Slots -->
+          <div class="lg:col-span-7 space-y-2">
+            <div class="flex items-center justify-between text-xs font-extrabold px-1 pb-1">
+              <span class="text-rose-600">1 → En Zararlı</span>
+              <span class="text-emerald-700">11 → En Az Zararlı</span>
+            </div>
+            <div id="ranking-slots-list" class="space-y-2"></div>
+          </div>
+
+          <!-- 11 Colorful Substance Cards with Visual Icons -->
+          <div class="lg:col-span-5 space-y-3 lg:sticky lg:top-20">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-ink">Maddeler (11)</span>
+              <span id="selected-substance-hint" class="text-xs font-bold text-pine">Kart seç veya sürükle</span>
+            </div>
+            <div id="substance-cards-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"></div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-warmLine flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span id="ranking-participant-tag" class="text-xs font-semibold text-muted">Katılımcı: Misafir</span>
+          <button type="button" onclick="saveRankingBoard()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-pine hover:bg-emerald-800 text-white font-extrabold text-sm sm:text-base shadow transition">
+            Sıralamayı Kaydet ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Saved Rankings -->
+      <div class="notebook-sheet rounded-3xl p-6 space-y-3">
+        <h3 class="font-extrabold text-ink text-base">Kaydedilen Zarar Sıralamaları</h3>
+        <div id="saved-rankings-list" class="space-y-2.5 text-xs sm:text-sm text-muted">
+          Henüz kayıt bulunmuyor.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QR CODE SCREEN ==================== -->
+    <section id="view-qr" class="hidden enter-anim">
+      <div class="notebook-sheet rounded-3xl p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 class="serif-title text-2xl sm:text-3xl font-bold text-ink">QR Kod ile Paylaş</h2>
+          <p class="text-xs sm:text-sm text-muted mt-1">
+            Arkadaşlarının telefonlarıyla okutabilmesi için yayın bağlantısının QR kodunu görüntüleyebilir veya bağlantıyı kopyalayabilirsin.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+          <div class="flex flex-col items-center justify-center p-6 rounded-2xl bg-notebook border border-warmLine space-y-3">
+            <div id="qr-box" class="bg-white p-3 rounded-2xl border border-warmLine min-w-[216px] min-h-[216px] flex items-center justify-center"></div>
+            <span id="qr-caption" class="text-[11px] text-muted break-all text-center max-w-xs"></span>
+          </div>
+
+          <div class="space-y-3">
+            <label for="qr-url-field" class="block text-xs sm:text-sm font-bold text-ink">Paylaşım Bağlantısı</label>
+            <input type="url" id="qr-url-field" oninput="renderQRCode()"
+              class="w-full px-4 py-2.5 rounded-xl bg-notebook border border-warmLine focus:border-pine focus:outline-none text-sm" />
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="useCurrentPageUrl()" class="px-4 py-2.5 rounded-xl bg-notebook border border-warmLine text-xs font-bold hover:bg-amber-50 transition">
+                Mevcut Sayfa Linki
+              </button>
+              <button type="button" onclick="copyShareUrl()" class="px-4 py-2.5 rounded-xl bg-pine text-white text-xs font-bold hover:bg-emerald-800 transition">
+                Linki Kopyala
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESPONSES & EXPORT SCREEN ==================== -->
+    <section id="view-responses" class="hidden enter-anim">
+      <div class="notebook-sheet rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-warmLine">
+          <div>
+            <h2 class="serif-title text-2xl sm:text-3xl font-bold text-ink">Kaydedilen Yanıtlar</h2>
+            <p class="text-xs sm:text-sm text-muted mt-1">
+              Gelen anket ve zarar sıralaması yanıtlarını inceleyebilir, CSV veya JSON formatında indirebilirsin.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-pine text-white text-xs font-bold hover:bg-emerald-800 transition">
+              CSV İndir
+            </button>
+            <button type="button" onclick="exportJSON()" class="px-4 py-2.5 rounded-xl bg-ink text-white text-xs font-bold hover:bg-slate-800 transition">
+              JSON İndir
+            </button>
+            <button type="button" onclick="clearAllStoredData()" class="px-4 py-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold hover:bg-red-100 transition">
+              Tümünü Temizle
+            </button>
+          </div>
+        </div>
+
+        <div id="responses-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setResponseFilter('ALL')" id="rfilter-ALL" class="rfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-ink text-white">Tümü</button>
+          <button type="button" onclick="setResponseFilter('GENÇ / HALK')" id="rfilter-GENÇ / HALK" class="rfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-notebook text-ink border border-warmLine">Genç / Halk (&lt;35)</button>
+          <button type="button" onclick="setResponseFilter('EBEVEYN / AİLE')" id="rfilter-EBEVEYN / AİLE" class="rfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-notebook text-ink border border-warmLine">Ebeveyn / Aile (35+)</button>
+        </div>
+
+        <div id="responses-feed" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-warmLine bg-white/80 py-5 px-4 text-center text-xs text-muted">
+    Akdeniz Üniversitesi Sosyoloji Bölümü • Eğitim Sosyolojisi Tezi — Ada Karataş
+  </footer>
+
+  <script>
+    /* =========================================================================
+       SURVEY QUESTION DATA (EBEVEYN / AİLE 35+, GENÇ / HALK <35 & COMMON)
+       ========================================================================= */
+
+    const PARENT_SECTIONS = [
+      {
+        title: 'Ailenin Bilgi Düzeyi',
+        questions: [
+          { id: 'p_bd_1', text: 'Psikoaktif maddeler hakkında bilginiz ne derecede?', choices: ['1', '2', '3', '4', '5'] },
+          { id: 'p_bd_2', text: 'Psikoaktif maddeler hakkındaki bilgilerinizi en çok hangi kaynaklardan edindiniz?', choices: ['Örgün eğitim', 'Aile', 'Akran çevresi', 'Araştırma', 'Sosyal medya', 'Yanlışlıkla'] },
+          { id: 'p_bd_3', text: 'Psikoaktif maddelerin tamamının bağımlılık yapıcı olduğunu düşünüyor musunuz?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] }
+        ]
+      },
+      {
+        title: 'Ailenin Tutumu ve Düşünceleri',
+        questions: [
+          { id: 'p_td_1', text: 'Sizce gençlerin psikoaktif maddeler hakkında bilgi edinmesi gerekli midir?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'p_td_2', text: 'Gençlerin bu konuda bilgilendirilmesi ailelerin mi, okulların mı, devletin mi sorumluluğundadır?', choices: ['Aile', 'Okul', 'Devlet'] },
+          { id: 'p_td_3', text: 'Çocuğunuzun psikoaktif maddeler hakkında sizinle konuşmasını nasıl karşılarsınız?', choices: [] },
+          { id: 'p_td_4', text: 'Bu konunun aile içinde konuşulması sizce gençleri özendirir mi, bilinçlendirir mi?', choices: [] },
+          { id: 'p_td_5', text: 'Henüz ebeveyn değilseniz gelecekte bu konuda çocuğunuza nasıl bir tutumda bulunmayı düşünürsünüz?', choices: [] }
+        ]
+      },
+      {
+        title: 'Ailenin Davranışları ve Bilgi Aktarımı',
+        questions: [
+          { id: 'p_db_1', text: 'Çocuğunuzla psikoaktif maddeler hakkında hiç konuştunuz mu?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'p_db_2', text: 'Konuştuysanız daha çok hangi konulara değindiniz?', choices: [] },
+          { id: 'p_db_3', text: 'Bilgilendirme yaparken bilimsel kaynaklardan yararlanıyor musunuz?', choices: [] },
+          { id: 'p_db_4', text: 'Çocuğunuzun bu konuda size danışabileceğini düşünüyor musunuz?', choices: [] },
+          { id: 'p_db_5', text: 'Okulda verilen eğitimin yeterli olduğunu düşünüyor musunuz? Sizce nasıl bir yol izlenmeli?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'p_db_6', text: 'Psikoaktif maddeler hakkındaki kamu spotlarının yeterli olduğunu düşünüyor musunuz?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'p_db_7', text: 'Halkın psikoaktif maddeler hakkında medyada reklam görmemesi gerektiğini savunurum', choices: ['Evet', 'Hayır', 'Bilmiyorum'] }
+        ]
+      }
+    ];
+
+    const YOUTH_SECTIONS = [
+      {
+        title: 'A. Bilgi Edinme Kaynakları',
+        questions: [
+          { id: 'g_a_1', text: 'Psikoaktif maddeler hakkındaki bilgilerinizi en çok nereden edindiniz?', choices: ['Örgün eğitim', 'Aile', 'Akran çevresi', 'Araştırma', 'Sosyal medya', 'Yanlışlıkla'] },
+          { id: 'g_a_2', text: 'Bu konuda okulda herhangi bir eğitim aldınız mı?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'g_a_3', text: 'Bilgileriniz daha çok eğitim yoluyla mı, çevrenizden mi, kişisel deneyimlerinizden mi oluştu?', choices: [] },
+          { id: 'g_a_4', text: 'Ailenizle bu konu hakkında konuşur musunuz?', choices: [] },
+          { id: 'g_a_5', text: 'Arkadaş çevrenizde psikoaktif maddeler hakkında konuşulur mu, konuşulursa hangi konuda?', choices: [] },
+          { id: 'g_a_6', text: 'Sosyal medyada bu konuyla ilgili içeriklere ne sıklıkla rastlarsınız, rastlıyorsanız ne tarz içeriklere denk geldiniz?', choices: [] },
+          { id: 'g_a_7', text: 'İzlediğiniz içeriklerde dikkatinizi çeken bir yorum oldu mu?', choices: [] }
+        ]
+      },
+      {
+        title: 'B. Okulda Öğrenme ve Deneyim Yoluyla Öğrenme',
+        questions: [
+          { id: 'g_b_1', text: 'Psikoaktif maddeler hakkındaki bilginizin ne kadarı okulda aldığınız eğitimden kaynaklanıyor?', choices: [] },
+          { id: 'g_b_2', text: 'Bu konuda öğrendiklerinizin ne kadarı aile ve arkadaş çevrenizden geliyor?', choices: [] },
+          { id: 'g_b_3', text: 'Kişisel deneyimleriniz veya çevrenizdeki kişilerin deneyimleri bilgi düzeyinizi etkiledi mi?', choices: [] },
+          { id: 'g_b_4', text: 'Okulda verilen eğitimin bu konuda yeterli olduğunu düşünüyor musunuz?', choices: [] },
+          { id: 'g_b_5', text: 'Sizce psikoaktif maddeler hakkında eğitim hangi yaşta başlamalıdır?', choices: [] }
+        ]
+      }
+    ];
+
+    const SHARED_SECTIONS = [
+      {
+        title: 'C. Tutum ve Toplumsal Algı',
+        questions: [
+          { id: 'o_c_1', text: 'Psikoaktif maddelerin tıbbi amaçlarla kullanılmasını nasıl değerlendiriyorsunuz?', choices: [] },
+          { id: 'o_c_2', text: 'Tıbbi amaç dışında psikoaktif madde kullanımını nasıl değerlendiriyorsunuz?', choices: [] },
+          { id: 'o_c_3', text: 'Yasal olarak satılan bir psikoaktif maddenin daha az zararlı olduğunu düşünür müsünüz?', choices: [] },
+          { id: 'o_c_4', text: 'Yurtdışında yasal olsa da Türkiyede yasak olan maddeler en zararlı olanlardır', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'o_c_5', text: 'Yasak olan herhangi bir psikoaktif madde yasallaştırılsa destekler misiniz?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'o_c_6', text: 'Psikoaktif madde kullanan bireylere yönelik toplumsal tutumların doğru olduğunu düşünür müsünüz, daha iyi nasıl olabilirdi?', choices: [] },
+          { id: 'o_c_7', text: 'Çevrenizden birinin madde kullanımı durumunda ne tepki verirsiniz?', choices: [] },
+          { id: 'o_c_8', text: 'Ailenizden birinin madde kullanımında ne tepki verirsiniz?', choices: [] },
+          { id: 'o_c_9', text: 'Tüm psikoaktifmaddelerin yasallaştırılması ile tüm psikoaktif maddelerin yasaklanması arasında hangisini tercih edersiniz?', choices: [] }
+        ]
+      },
+      {
+        title: 'D. Dijital ve Sosyal Medya Öğrenmesi',
+        questions: [
+          { id: 'o_d_1', text: 'Sosyal medyada psikoaktif maddelerle ilgili içeriklere ne sıklıkla rastlıyorsunuz?', choices: ['1', '2', '3', '4', '5'] },
+          { id: 'o_d_2', text: 'Bu içerikleri hangi platformlarda görüyorsunuz?', choices: [] },
+          { id: 'o_d_3', text: 'Ne tarz içeriklerle daha sık karşılaşılaşıyorsunuz?', choices: [] },
+          { id: 'o_d_4', text: 'Sosyal medyada maddelerle alakalı gördüğünüz içeriklerin yorumlarını okur musunuz?', choices: [] },
+          { id: 'o_d_5', text: 'Ne tarz yorumlar ilginizi çeker?', choices: [] },
+          { id: 'o_d_6', text: 'Sosyal medyada gördüğünüz bilgilerin doğruluğunu araştırır mısınız?', choices: [] }
+        ]
+      },
+      {
+        title: 'E. Bilgiye Güven ve Bilimsel Doğruluk',
+        questions: [
+          { id: 'o_e_1', text: 'Bilimsel araştırmalara mı, uzman görüşlerine mi, kişisel deneyimlere mi daha çok güvenirsiniz?', choices: [] },
+          { id: 'o_e_2', text: 'Aile büyüklerinden öğrendiğiniz bilgilerin doğruluğunu araştırma ihtiyacı hisseder misiniz?', choices: [] },
+          { id: 'o_e_3', text: 'Bilimsel bilgi ile toplumda yaygın olarak kabul edilen inanışların çeliştiğini düşünüyor musunuz?', choices: [] },
+          { id: 'o_e_4', text: 'Yakın çevrenizin tecrübelerine güvenir misiniz?', choices: [] }
+        ]
+      },
+      {
+        title: 'F. Yanlış Bilgi ve Toplumsal Dolaşım',
+        questions: [
+          { id: 'o_f_1', text: 'Psikoaktif maddeler hakkında toplumda yaygın olarak bilinen ancak yanlış olduğunu düşündüğünüz bilgiler var mı?', choices: [] },
+          { id: 'o_f_2', text: 'Ailenizden veya arkadaş çevrenizden duyduğunuz bir bilginin sonradan yanlış olduğunu öğrendiniz mi?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'o_f_3', text: 'Sosyal medya aracılığıyla herkes tarafınca bilgi yayılmasının toplumsal sonuçları olduğunu düşünüyor musunuz?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] }
+        ]
+      },
+      {
+        title: 'Dogmatik Bilgi',
+        questions: [
+          { id: 'o_dg_1', text: 'Bilimsel olarak kanıtlanmamış olsa bile toplumda yaygın kabul gören bilgilerin doğru olabileceğini düşünür müsünüz?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'o_dg_2', text: 'Aile büyüklerinden öğrendiğiniz bilgileri bilimsel kaynaklarla karşılaştırır mısınız?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'o_dg_3', text: 'Bir bilginin uzun yıllardır toplumda kabul görüyor olması ona güvenmenizi etkiler mi?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'o_dg_4', text: 'Dini veya kültürel değerlerin psikoaktif maddelere yönelik tutumunuzu etkilediğini düşünüyor musunuz?', choices: ['Evet', 'Hayır', 'Bilmiyorum'] },
+          { id: 'o_dg_5', text: 'Bilimsel açıklamalar ile dini veya kültürel kabuller çeliştiğinde nasıl bir değerlendirme yaparsınız?', choices: [] },
+          { id: 'o_dg_6', text: 'Bir bilginin bilimsel olarak doğrulanması sizin için ne kadar önemlidir?', choices: [] }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       11 SUBSTANCES WITH COLORFUL BADGES & ILLUSTRATIVE SVG ICONS
+       ========================================================================= */
+
+    const SUBSTANCES_11 = [
+      {
+        id: 'kafein',
+        name: 'Kafein',
+        cardCls: 'bg-amber-50 border-amber-300 text-amber-950',
+        badgeCls: 'bg-amber-500 text-white',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><path d="M5 10H20V16C20 19.866 16.866 23 13 23H12C8.134 23 5 19.866 5 16V10Z" fill="#92400E"/><path d="M20 12H22.5C24.433 12 26 13.567 26 15.5C26 17.433 24.433 19 22.5 19H20" stroke="#92400E" stroke-width="2.2"/><path d="M9 5C8 6.5 10 7.5 9 9M14 4C13 6 15 7 14 9" stroke="#D97706" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'nikotin',
+        name: 'Nikotin',
+        cardCls: 'bg-rose-50 border-rose-300 text-rose-950',
+        badgeCls: 'bg-rose-500 text-white',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><rect x="3" y="15" width="16" height="5" rx="2" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"/><rect x="19" y="15" width="6" height="5" rx="1.5" fill="#F97316"/><path d="M22 11C21 9 23 7.5 22 5.5" stroke="#E11D48" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'eroin',
+        name: 'Eroin',
+        cardCls: 'bg-red-50 border-red-300 text-red-950',
+        badgeCls: 'bg-red-600 text-white',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><circle cx="14" cy="14" r="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/><path d="M10 10L18 18M18 10L10 18" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'metamfetamin',
+        name: 'Metamfetamin',
+        cardCls: 'bg-orange-50 border-orange-300 text-orange-950',
+        badgeCls: 'bg-orange-500 text-white',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><polygon points="14,3 24,10 20,24 8,24 4,10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2"/><circle cx="14" cy="14" r="3.5" fill="#EA580C"/></svg>`
+      },
+      {
+        id: 'mdma',
+        name: 'MDMA',
+        cardCls: 'bg-purple-50 border-purple-300 text-purple-950',
+        badgeCls: 'bg-purple-600 text-white',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><rect x="5" y="9" width="18" height="10" rx="5" transform="rotate(-22 14 14)" fill="#F3E8FF" stroke="#9333EA" stroke-width="2"/><line x1="11" y1="10" x2="17" y2="18" stroke="#9333EA" stroke-width="2"/></svg>`
+      },
+      {
+        id: 'lsd',
+        name: 'LSD',
+        cardCls: 'bg-indigo-50 border-indigo-300 text-indigo-950',
+        badgeCls: 'bg-indigo-600 text-white',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><circle cx="14" cy="14" r="9" stroke="#4F46E5" stroke-width="2"/><circle cx="14" cy="14" r="5" stroke="#818CF8" stroke-width="2"/><circle cx="14" cy="14" r="2" fill="#4F46E5"/></svg>`
+      },
+      {
+        id: 'kokain',
+        name: 'Kokain',
+        cardCls: 'bg-fuchsia-50 border-fuchsia-300 text-fuchsia-950',
+        badgeCls: 'bg-fuchsia-600 text-white',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><path d="M14 4L23 14L14 24L5 14L14 4Z" fill="#FAE8FF" stroke="#C026D3" stroke-width="2"/><path d="M10 14H18M14 10V18" stroke="#C026D3" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'alkol',
+        name: 'Alkol',
+        cardCls: 'bg-yellow-50 border-yellow-300 text-yellow-950',
+        badgeCls: 'bg-yellow-500 text-slate-950',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><path d="M7 6H21L15 15V22H19V24H9V22H13V15L7 6Z" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.8" stroke-linejoin="round"/></svg>`
+      },
+      {
+        id: 'esrar',
+        name: 'Esrar',
+        cardCls: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+        badgeCls: 'bg-emerald-600 text-white',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><path d="M14 4C11 9 11 13 14 16C17 13 17 9 14 4Z" fill="#10B981"/><path d="M5 13C9 12 12 14 14 17C10 18 7 16 5 13Z" fill="#059669"/><path d="M23 13C19 12 16 14 14 17C18 18 21 16 23 13Z" fill="#059669"/><path d="M14 16V24" stroke="#047857" stroke-width="2.2" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'receteli_sakinlestirici',
+        name: 'Reçeteli sakinleştiriciler (Xanax, Lyrica vb.)',
+        cardCls: 'bg-teal-50 border-teal-300 text-teal-950',
+        badgeCls: 'bg-teal-600 text-white',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><rect x="6" y="5" width="16" height="18" rx="3" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><path d="M14 10V18M10 14H18" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'receteli_uyarici',
+        name: 'Reçeteli uyarıcılar (Ritalin, Concerta)',
+        cardCls: 'bg-sky-50 border-sky-300 text-sky-950',
+        badgeCls: 'bg-sky-600 text-white',
+        icon: `<svg viewBox="0 0 28 28" class="w-5 h-5 shrink-0" fill="none"><rect x="4" y="9" width="20" height="10" rx="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/><line x1="14" y1="9" x2="14" y2="19" stroke="#0284C7" stroke-width="2"/></svg>`
+      }
+    ];
+
+    const STORAGE = {
+      SURVEYS: 'ada_karatas_anket_kayitlari_v6',
+      RANKINGS: 'ada_karatas_zarar_siralamalari_v6'
+    };
+
+    const state = {
+      group: null,
+      age: '',
+      gender: '',
+      education: '',
+      marital: '',
+      religion: '',
+      nickname: '',
+      responses: {},
+      slots: Array(11).fill(null),
+      selectedSubstanceId: null,
+      draggedSubstanceId: null,
+      responseFilter: 'ALL'
+    };
+
+    /* =========================================================================
+       HELPERS & STORAGE
+       ========================================================================= */
+
+    function showToast(text, type = 'info') {
+      try {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const bg = type === 'error' ? 'bg-red-700 text-white' : type === 'success' ? 'bg-pine text-white' : 'bg-ink text-white';
+        el.className = `${bg} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold enter-anim`;
+        el.textContent = text;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function loadSurveys() {
+      try { return JSON.parse(localStorage.getItem(STORAGE.SURVEYS) || '[]'); } catch { return []; }
+    }
+    function saveSurveys(list) {
+      try { localStorage.setItem(STORAGE.SURVEYS, JSON.stringify(list)); } catch {}
+    }
+    function loadRankings() {
+      try { return JSON.parse(localStorage.getItem(STORAGE.RANKINGS) || '[]'); } catch { return []; }
+    }
+    function saveRankings(list) {
+      try { localStorage.setItem(STORAGE.RANKINGS, JSON.stringify(list)); } catch {}
+    }
+
+    function refreshBadgeCount() {
+      const badge = document.getElementById('response-badge');
+      if (badge) badge.textContent = loadSurveys().length;
+    }
+
+    function navigateTo(viewName) {
+      ['intro', 'survey', 'congrats', 'ranking', 'qr', 'responses'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      ['intro', 'qr', 'responses'].forEach(n => {
+        const btn = document.getElementById(`nav-${n}`);
+        if (!btn) return;
+        const active = n === viewName || (n === 'intro' && (viewName === 'survey' || viewName === 'congrats'));
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-ink', !active);
+        btn.classList.toggle('hover:bg-notebook', !active);
+      });
+
+      if (viewName === 'ranking') {
+        refreshParticipantLabel();
+        renderRankingBoard();
+        renderSavedRankings();
+      } else if (viewName === 'qr') {
+        const input = document.getElementById('qr-url-field');
+        if (!input.value) input.value = window.location.href;
+        renderQRCode();
+      } else if (viewName === 'responses') {
+        renderResponsesView();
+      }
+
+      refreshBadgeCount();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       DEMOGRAPHICS & AUTOMATIC GROUP ROUTING (35+ EBEVEYN / AİLE)
+       ========================================================================= */
+
+    function handleAgeChange() {
+      const ageVal = parseInt(document.getElementById('demo-age').value, 10);
+      const box = document.getElementById('auto-group-box');
+      const label = document.getElementById('auto-group-label');
+
+      if (!isNaN(ageVal) && ageVal > 0) {
+        state.group = ageVal >= 35 ? 'EBEVEYN / AİLE' : 'GENÇ / HALK';
+        box.classList.remove('hidden');
+        label.textContent = `${ageVal} yaş için otomatik yönlendirme: ${state.group}`;
+      } else {
+        state.group = null;
+        box.classList.add('hidden');
+      }
+    }
+
+    function toggleManualGroup() {
+      state.group = state.group === 'EBEVEYN / AİLE' ? 'GENÇ / HALK' : 'EBEVEYN / AİLE';
+      document.getElementById('auto-group-box').classList.remove('hidden');
+      document.getElementById('auto-group-label').textContent = `Seçilen grup: ${state.group}`;
+      showToast(`Grup ${state.group} olarak ayarlandı.`);
+    }
+
+    function setGender(val) {
+      state.gender = val;
+      document.querySelectorAll('.gender-opt').forEach(btn => {
+        const active = btn.getAttribute('data-gender') === val;
+        btn.classList.toggle('bg-pine', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-pine', active);
+        btn.classList.toggle('bg-white', !active);
+      });
+    }
+
+    function setEducation(val) {
+      state.education = val;
+      document.querySelectorAll('.edu-opt').forEach(btn => {
+        const active = btn.getAttribute('data-edu') === val;
+        btn.classList.toggle('bg-pine', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-pine', active);
+        btn.classList.toggle('bg-white', !active);
+      });
+    }
+
+    function beginSurvey() {
+      const ageNum = parseInt(document.getElementById('demo-age').value, 10);
+      const errBox = document.getElementById('intro-validation-msg');
+
+      if (isNaN(ageNum) || ageNum < 5 || ageNum > 115) {
+        errBox.textContent = 'Lütfen zorunlu olan Yaş alanını girin.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!state.gender) {
+        errBox.textContent = 'Lütfen zorunlu olan Cinsiyet alanını seçin.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!state.education) {
+        errBox.textContent = 'Lütfen zorunlu olan Eğitim Durumu alanını seçin.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      state.age = ageNum;
+      state.marital = document.getElementById('demo-marital').value.trim();
+      state.religion = document.getElementById('demo-religion').value.trim();
+      state.nickname = document.getElementById('demo-nickname').value.trim();
+
+      if (!state.group) {
+        state.group = ageNum >= 35 ? 'EBEVEYN / AİLE' : 'GENÇ / HALK';
+      }
+
+      renderSurveySections();
+      navigateTo('survey');
+    }
+
+    /* =========================================================================
+       SURVEY RENDERING & SUBMISSION
+       ========================================================================= */
+
+    function getSectionsForCurrentGroup() {
+      return state.group === 'EBEVEYN / AİLE'
+        ? [...PARENT_SECTIONS, ...SHARED_SECTIONS]
+        : [...YOUTH_SECTIONS, ...SHARED_SECTIONS];
+    }
+
+    function ensureResponseEntry(qid) {
+      if (!state.responses[qid]) state.responses[qid] = { choice: '', extra: '' };
+      return state.responses[qid];
+    }
+
+    function renderSurveySections() {
+      document.getElementById('active-group-badge').textContent = `${state.group} • Yaş: ${state.age}`;
+      const container = document.getElementById('survey-sections-container');
+      container.innerHTML = '';
+
+      getSectionsForCurrentGroup().forEach(section => {
+        const card = document.createElement('div');
+        card.className = 'notebook-sheet rounded-3xl p-5 sm:p-7 space-y-5';
+
+        const heading = document.createElement('h3');
+        heading.className = 'serif-title text-xl sm:text-2xl font-bold text-ink pb-3 border-b border-warmLine';
+        heading.textContent = section.title;
+        card.appendChild(heading);
+
+        section.questions.forEach((q, idx) => {
+          const entry = ensureResponseEntry(q.id);
+          const qBox = document.createElement('div');
+          qBox.className = 'p-4 rounded-2xl bg-notebook/80 border border-warmLine space-y-3';
+
+          const qText = document.createElement('p');
+          qText.className = 'text-sm sm:text-[15px] font-bold text-ink';
+          qText.textContent = `${idx + 1}. ${q.text}`;
+          qBox.appendChild(qText);
+
+          if (q.choices && q.choices.length > 0) {
+            const choiceRow = document.createElement('div');
+            choiceRow.className = 'flex flex-wrap gap-2';
+            q.choices.forEach(opt => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.textContent = opt;
+              const isPicked = entry.choice === opt;
+              btn.className = isPicked
+                ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-pineapple text-slate-950 border border-amber-500 transition'
+                : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-ink border border-warmLine hover:border-pineapple transition';
+              btn.onclick = () => {
+                entry.choice = entry.choice === opt ? '' : opt;
+                renderSurveySections();
+              };
+              choiceRow.appendChild(btn);
+            });
+            qBox.appendChild(choiceRow);
+          }
+
+          const textarea = document.createElement('textarea');
+          textarea.rows = q.choices && q.choices.length > 0 ? 2 : 3;
+          textarea.placeholder = 'Eklemek istediğiniz...';
+          textarea.value = entry.extra;
+          textarea.className = 'w-full px-3.5 py-2.5 rounded-xl bg-white border border-warmLine focus:border-pine focus:outline-none text-xs sm:text-sm text-ink';
+          textarea.oninput = (e) => { entry.extra = e.target.value; };
+          qBox.appendChild(textarea);
+
+          card.appendChild(qBox);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function submitSurvey() {
+      const answered = [];
+      getSectionsForCurrentGroup().forEach(section => {
+        section.questions.forEach(q => {
+          const item = state.responses[q.id] || { choice: '', extra: '' };
+          if (item.choice || item.extra.trim()) {
+            answered.push({
+              section: section.title,
+              question: q.text,
+              choice: item.choice,
+              extra: item.extra.trim()
+            });
+          }
+        });
+      });
+
+      const record = {
+        id: 'resp_' + Date.now(),
+        createdAt: new Date().toLocaleString('tr-TR'),
+        group: state.group,
+        age: state.age,
+        gender: state.gender,
+        education: state.education,
+        marital: state.marital,
+        religion: state.religion,
+        nickname: state.nickname,
+        answers: answered
+      };
+
+      const existing = loadSurveys();
+      existing.unshift(record);
+      saveSurveys(existing);
+      refreshBadgeCount();
+
+      navigateTo('congrats');
+      showToast('Yanıtların başarıyla kaydedildi!', 'success');
+    }
+
+    /* =========================================================================
+       SIMPLIFIED 1–11 ZARAR SIRALAMASI MATCHING BOARD
+       ========================================================================= */
+
+    function getSubstanceById(id) {
+      return SUBSTANCES_11.find(s => s.id === id) || null;
+    }
+
+    function refreshParticipantLabel() {
+      const el = document.getElementById('ranking-participant-tag');
+      const nick = state.nickname || document.getElementById('demo-nickname')?.value.trim();
+      el.textContent = nick ? `Katılımcı: ${nick}${state.group ? ` (${state.group})` : ''}` : 'Katılımcı: Misafir';
+    }
+
+    function assignSubstanceToSlot(subId, slotIndex) {
+      if (!subId || slotIndex < 0 || slotIndex > 10) return;
+      const prevIdx = state.slots.indexOf(subId);
+      if (prevIdx !== -1) state.slots[prevIdx] = null;
+      state.slots[slotIndex] = subId;
+      state.selectedSubstanceId = null;
+      renderRankingBoard();
+    }
+
+    function clearSlot(slotIndex) {
+      state.slots[slotIndex] = null;
+      renderRankingBoard();
+    }
+
+    function clearRankingBoard() {
+      state.slots = Array(11).fill(null);
+      state.selectedSubstanceId = null;
+      renderRankingBoard();
+      showToast('Sıralama tahtası temizlendi.');
+    }
+
+    function renderRankingBoard() {
+      const slotsContainer = document.getElementById('ranking-slots-list');
+      const cardsContainer = document.getElementById('substance-cards-list');
+      const hint = document.getElementById('selected-substance-hint');
+
+      const selectedSub = getSubstanceById(state.selectedSubstanceId);
+      hint.textContent = selectedSub ? `Seçili: ${selectedSub.name} → kutuya tıkla` : 'Kart seç veya sürükle';
+
+      // Render 1 to 11 drop/matching boxes
+      slotsContainer.innerHTML = '';
+      for (let i = 0; i < 11; i++) {
+        const rankNumber = i + 1;
+        const assigned = getSubstanceById(state.slots[i]);
+
+        const slotRow = document.createElement('div');
+        slotRow.className = 'flex items-center gap-3 p-2.5 rounded-2xl bg-notebook border border-warmLine';
+
+        const numBadge = document.createElement('div');
+        numBadge.className = `w-9 h-9 shrink-0 rounded-xl font-extrabold text-sm flex items-center justify-center ${
+          rankNumber === 1
+            ? 'bg-rose-600 text-white'
+            : rankNumber === 11
+              ? 'bg-emerald-600 text-white'
+              : 'bg-ink text-white'
+        }`;
+        numBadge.textContent = rankNumber;
+
+        const dropBox = document.createElement('div');
+        dropBox.className = assigned
+          ? `flex-1 min-h-[46px] px-3.5 py-2 rounded-xl border-2 flex items-center justify-between gap-2 transition ${assigned.cardCls}`
+          : 'flex-1 min-h-[46px] px-3.5 py-2 rounded-xl border-2 border-dashed border-amber-300 bg-white flex items-center justify-between gap-2 transition cursor-pointer';
+
+        dropBox.ondragover = (e) => {
+          e.preventDefault();
+          dropBox.classList.add('drop-active');
+        };
+        dropBox.ondragleave = () => {
+          dropBox.classList.remove('drop-active');
+        };
+        dropBox.ondrop = (e) => {
+          e.preventDefault();
+          dropBox.classList.remove('drop-active');
+          const subId = e.dataTransfer.getData('text/plain') || state.draggedSubstanceId;
+          assignSubstanceToSlot(subId, i);
+          state.draggedSubstanceId = null;
+        };
+
+        dropBox.onclick = () => {
+          if (state.selectedSubstanceId) {
+            assignSubstanceToSlot(state.selectedSubstanceId, i);
+          } else if (!assigned) {
+            showToast('Önce sağdaki maddelerden birini seç veya sürükle.');
+          }
+        };
+
+        if (assigned) {
+          const leftInfo = document.createElement('div');
+          leftInfo.className = 'flex items-center gap-2.5 min-w-0';
+          leftInfo.innerHTML = `${assigned.icon}<span class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(assigned.name)}</span>`;
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.textContent = '✕';
+          removeBtn.title = 'Kutudan çıkar';
+          removeBtn.className = 'w-7 h-7 shrink-0 rounded-lg bg-white/80 hover:bg-white text-ink text-xs font-extrabold flex items-center justify-center transition';
+          removeBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            clearSlot(i);
+          };
+
+          dropBox.append(leftInfo, removeBtn);
+        } else {
+          dropBox.innerHTML = `
+            <span class="text-xs font-semibold text-muted">
+              ${rankNumber}. sıra kutucuğu — ${rankNumber === 1 ? 'En zararlı' : rankNumber === 11 ? 'En az zararlı' : 'Buraya eşleştir'}
+            </span>
+          `;
+        }
+
+        slotRow.append(numBadge, dropBox);
+        slotsContainer.appendChild(slotRow);
+      }
+
+      // Render 11 colorful illustrated substance cards
+      cardsContainer.innerHTML = '';
+      SUBSTANCES_11.forEach(sub => {
+        const placedAt = state.slots.indexOf(sub.id);
+        const isSelected = state.selectedSubstanceId === sub.id;
+
+        const card = document.createElement('div');
+        card.draggable = true;
+        card.className = `p-2.5 rounded-2xl border-2 flex items-center justify-between gap-2 cursor-grab active:cursor-grabbing transition select-none ${sub.cardCls} ${
+          isSelected ? 'ring-4 ring-pine/30 scale-[1.02]' : 'hover:brightness-[0.99]'
+        }`;
+
+        card.ondragstart = (e) => {
+          state.draggedSubstanceId = sub.id;
+          e.dataTransfer.setData('text/plain', sub.id);
+        };
+
+        card.onclick = () => {
+          state.selectedSubstanceId = state.selectedSubstanceId === sub.id ? null : sub.id;
+          renderRankingBoard();
+        };
+
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-2 min-w-0';
+        left.innerHTML = `${sub.icon}<span class="text-xs sm:text-sm font-bold leading-tight">${escapeHtml(sub.name)}</span>`;
+
+        const statusTag = document.createElement('span');
+        if (placedAt !== -1) {
+          statusTag.className = `${sub.badgeCls} px-2 py-0.5 rounded-lg text-[11px] font-extrabold shrink-0`;
+          statusTag.textContent = `#${placedAt + 1}`;
+        } else {
+          statusTag.className = 'px-2 py-0.5 rounded-lg bg-white/75 text-ink/70 text-[11px] font-bold shrink-0';
+          statusTag.textContent = 'Seç';
+        }
+
+        card.append(left, statusTag);
+        cardsContainer.appendChild(card);
+      });
+    }
+
+    function saveRankingBoard() {
+      const placed = [];
+      for (let i = 0; i < 11; i++) {
+        const sub = getSubstanceById(state.slots[i]);
+        if (sub) {
+          placed.push({ rank: i + 1, substance: sub.name });
+        }
+      }
+
+      if (placed.length === 0) {
+        showToast('Lütfen en az bir maddeyi 1–11 kutucuğuna yerleştir.', 'error');
+        return;
+      }
+
+      const nick = state.nickname || document.getElementById('demo-nickname')?.value.trim() || 'Misafir';
+      const list = loadRankings();
+      list.unshift({
+        id: 'rank_' + Date.now(),
+        createdAt: new Date().toLocaleString('tr-TR'),
+        nickname: nick,
+        group: state.group || 'Doğrudan Sıralama',
+        ranking: placed
+      });
+      saveRankings(list);
+      renderSavedRankings();
+      showToast('Zarar sıralaman kaydedildi!', 'success');
+    }
+
+    function renderSavedRankings() {
+      const holder = document.getElementById('saved-rankings-list');
+      const list = loadRankings();
+      if (!list.length) {
+        holder.innerHTML = 'Henüz kayıt bulunmuyor.';
+        return;
+      }
+
+      holder.innerHTML = list.map(item => `
+        <div class="p-3.5 rounded-2xl bg-notebook border border-warmLine space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <strong class="text-ink">${escapeHtml(item.nickname)} • ${escapeHtml(item.group)}</strong>
+            <span>${escapeHtml(item.createdAt)}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${item.ranking.map(r => `
+              <span class="px-2.5 py-1 rounded-xl bg-white border border-warmLine text-xs font-semibold text-ink">
+                <strong class="text-pine">${r.rank}.</strong> ${escapeHtml(r.substance)}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       QR CODE GENERATOR
+       ========================================================================= */
+
+    function useCurrentPageUrl() {
+      document.getElementById('qr-url-field').value = window.location.href;
+      renderQRCode();
+    }
+
+    function copyShareUrl() {
+      const val = document.getElementById('qr-url-field').value.trim() || window.location.href;
+      const temp = document.createElement('input');
+      temp.value = val;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Bağlantı kopyalandı!', 'success');
+      } catch {
+        showToast('Bağlantıyı elle kopyalayabilirsin.');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function renderQRCode() {
+      const url = document.getElementById('qr-url-field').value.trim() || window.location.href;
+      const box = document.getElementById('qr-box');
+      document.getElementById('qr-caption').textContent = url;
+      box.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(box, { text: url, width: 192, height: 192 });
+      }
+    }
+
+    /* =========================================================================
+       RESPONSES VIEW & CSV / JSON EXPORT
+       ========================================================================= */
+
+    function setResponseFilter(filterVal) {
+      state.responseFilter = filterVal;
+      document.querySelectorAll('.rfilter-btn').forEach(btn => {
+        const active = btn.id === `rfilter-${filterVal}`;
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-notebook', !active);
+        btn.classList.toggle('text-ink', !active);
+      });
+      renderResponsesView();
+    }
+
+    function renderResponsesView() {
+      const surveys = loadSurveys();
+      const rankings = loadRankings();
+      const youthCount = surveys.filter(s => s.group === 'GENÇ / HALK').length;
+      const parentCount = surveys.filter(s => s.group === 'EBEVEYN / AİLE').length;
+
+      document.getElementById('responses-summary').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-notebook border border-warmLine">
+          <div class="text-xs text-muted">Toplam Anket</div>
+          <div class="text-2xl font-extrabold text-ink">${surveys.length}</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-notebook border border-warmLine">
+          <div class="text-xs text-muted">Genç / Halk (&lt;35)</div>
+          <div class="text-2xl font-extrabold text-pine">${youthCount}</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-notebook border border-warmLine">
+          <div class="text-xs text-muted">Ebeveyn / Aile (35+)</div>
+          <div class="text-2xl font-extrabold text-amber-600">${parentCount}</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-notebook border border-warmLine">
+          <div class="text-xs text-muted">Zarar Sıralaması</div>
+          <div class="text-2xl font-extrabold text-coral">${rankings.length}</div>
+        </div>
+      `;
+
+      const filtered = state.responseFilter === 'ALL'
+        ? surveys
+        : surveys.filter(s => s.group === state.responseFilter);
+
+      const feed = document.getElementById('responses-feed');
+      const rankingsBlock = rankings.length ? `
+        <div class="p-4 rounded-2xl bg-pineappleSoft/50 border border-amber-200 space-y-2 mt-4">
+          <div class="text-xs font-extrabold uppercase text-amber-900">Kaydedilen Zarar Sıralamaları (${rankings.length})</div>
+          ${rankings.map(rk => `
+            <div class="p-3 rounded-xl bg-white border border-warmLine text-xs space-y-1">
+              <div class="font-bold text-ink">${escapeHtml(rk.nickname)} • ${escapeHtml(rk.group)} • <span class="text-muted font-normal">${escapeHtml(rk.createdAt)}</span></div>
+              <div class="flex flex-wrap gap-1">
+                ${rk.ranking.map(r => `<span class="px-2 py-0.5 rounded bg-notebook border border-warmLine">${r.rank}. ${escapeHtml(r.substance)}</span>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      if (!filtered.length) {
+        feed.innerHTML = `<div class="p-6 rounded-2xl bg-notebook border border-dashed border-warmLine text-center text-xs sm:text-sm text-muted">Bu filtrede henüz anket yanıtı bulunmuyor.</div>` + rankingsBlock;
+        return;
+      }
+
+      feed.innerHTML = filtered.map((item, idx) => `
+        <details class="p-4 sm:p-5 rounded-2xl bg-notebook border border-warmLine space-y-3" ${idx === 0 ? 'open' : ''}>
+          <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-ink text-white text-xs font-bold">#${filtered.length - idx}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-pineSoft text-pine text-xs font-extrabold">${escapeHtml(item.group)}</span>
+              <span class="text-xs font-bold text-ink">Yaş: ${escapeHtml(item.age)} • ${escapeHtml(item.gender)} • ${escapeHtml(item.education)}</span>
+              ${item.nickname ? `<span class="text-xs font-bold text-amber-700">Mahlas: ${escapeHtml(item.nickname)}</span>` : ''}
+            </div>
+            <span class="text-xs text-muted">${escapeHtml(item.createdAt)} (${item.answers.length} yanıt) ▾</span>
+          </summary>
+          <div class="pt-3 border-t border-warmLine space-y-2 max-h-72 overflow-y-auto">
+            ${item.answers.length ? item.answers.map(ans => `
+              <div class="p-3 rounded-xl bg-white border border-warmLine text-xs sm:text-sm space-y-1">
+                <div class="text-[11px] font-bold text-muted">${escapeHtml(ans.section)}</div>
+                <div class="font-bold text-ink">${escapeHtml(ans.question)}</div>
+                ${ans.choice ? `<div class="text-pine font-extrabold">İşaretlenen: ${escapeHtml(ans.choice)}</div>` : ''}
+                ${ans.extra ? `<div class="p-2 rounded-lg bg-notebook text-ink">Yazılan: ${escapeHtml(ans.extra)}</div>` : ''}
+              </div>
+            `).join('') : '<div class="text-xs text-muted italic">Soru kutuları boş bırakılmış.</div>'}
+          </div>
+        </details>
+      `).join('') + rankingsBlock;
+    }
+
+    function exportJSON() {
+      const payload = { surveys: loadSurveys(), rankings: loadRankings() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'ada-karatas-arastirma-yanitlari.json';
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON dosyası indirildi.', 'success');
+    }
+
+    function exportCSV() {
+      const rows = [['Kayit_ID', 'Tarih', 'Grup', 'Yas', 'Cinsiyet', 'Egitim', 'Medeni_Hal', 'Dini_Gorus', 'Mahlas', 'Bolum', 'Soru', 'Secim', 'Eklenen_Yazi']];
+      loadSurveys().forEach(s => {
+        if (!s.answers.length) {
+          rows.push([s.id, s.createdAt, s.group, s.age, s.gender, s.education, s.marital, s.religion, s.nickname, '', '', '', '']);
+        } else {
+          s.answers.forEach(a => {
+            rows.push([s.id, s.createdAt, s.group, s.age, s.gender, s.education, s.marital, s.religion, s.nickname, a.section, a.question, a.choice, a.extra]);
+          });
+        }
+      });
+      const csvText = rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'ada-karatas-arastirma-yanitlari.csv';
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV dosyası indirildi.', 'success');
+    }
+
+    function clearAllStoredData() {
+      try {
+        localStorage.removeItem(STORAGE.SURVEYS);
+        localStorage.removeItem(STORAGE.RANKINGS);
+      } catch {}
+      refreshBadgeCount();
+      renderResponsesView();
+      showToast('Tüm kayıtlar temizlendi.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('intro');
+      refreshBadgeCount();
+    });
+  </script>
+</body>
+</html>
